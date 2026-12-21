@@ -1,0 +1,11 @@
+services:
+  velora:
+    image: velora-luxe:${TAG:-latest}
+    ports:
+      - "${APP_PORT:-80}:5000"
+    environment:
+      - APP_ENV=${APP_ENV:-PRODUCTION}
+      - DB_PATH=/data/velora.db
+    volumes:
+      - ${DATA_DIR:-/opt/velora-data/prod}:/data
+    restart: unless-stopped
